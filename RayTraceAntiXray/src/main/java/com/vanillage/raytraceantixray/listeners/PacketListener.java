@@ -11,7 +11,7 @@ import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerChunkData;
+import io.netty.buffer.ByteBuf;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerUnloadChunk;
 import com.vanillage.raytraceantixray.RayTraceAntiXray;
 import com.vanillage.raytraceantixray.data.ChunkBlocks;
@@ -49,9 +49,13 @@ public final class PacketListener extends PacketListenerAbstract {
             return;
         }
 
-        WrapperPlayServerChunkData wrapper = new WrapperPlayServerChunkData(event);
-        int chunkX = wrapper.getColumn().getX();
-        int chunkZ = wrapper.getColumn().getZ();
+        // The chunk packet starts with two signed, big-endian integers on every
+        // supported version. Looking up the queued chunk needs only this header.
+        // Absolute reads leave the shared reader index and chunk payload untouched.
+        ByteBuf buffer = (ByteBuf) event.getByteBuf();
+        int offset = buffer.readerIndex();
+        int chunkX = buffer.getInt(offset);
+        int chunkZ = buffer.getInt(offset + Integer.BYTES);
 
         player.getScheduler().run(plugin, (ScheduledTask task) -> finishChunkData(player, chunkX, chunkZ), null);
     }
