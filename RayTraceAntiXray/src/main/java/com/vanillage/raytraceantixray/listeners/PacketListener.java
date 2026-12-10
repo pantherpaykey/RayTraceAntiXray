@@ -1,7 +1,6 @@
 package com.vanillage.raytraceantixray.listeners;
 
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 import org.bukkit.Location;
@@ -71,7 +70,6 @@ public final class PacketListener extends PacketListenerAbstract {
         if (chunkBlocks == null) {
 
 
-            Location location = player.getEyeLocation();
             ConcurrentMap<UUID, PlayerData> playerDataMap = plugin.getPlayerData();
             UUID uniqueId = player.getUniqueId();
             PlayerData playerData = playerDataMap.get(uniqueId);
@@ -80,7 +78,8 @@ public final class PacketListener extends PacketListenerAbstract {
                 return;
             }
 
-            if (!location.getWorld().equals(playerData.getLocations()[0].getWorld())) {
+            if (!player.getWorld().equals(playerData.getLocations()[0].getWorld())) {
+                Location location = player.getEyeLocation();
                 playerData = new PlayerData(RayTraceAntiXray.getLocations(player, new VectorialLocation(location)));
                 playerData.setCallable(new RayTraceCallable(plugin, playerData));
                 plugin.replacePlayerData(uniqueId, playerData);
@@ -116,7 +115,7 @@ public final class PacketListener extends PacketListenerAbstract {
             plugin.replacePlayerData(uniqueId, playerData);
         }
 
-        chunkBlocks = new ChunkBlocks(chunk, new ConcurrentHashMap<>(chunkBlocks.getBlocks()));
+        // The sender creates one map per packet and queues it for exactly one recipient.
         playerData.addChunk(chunkBlocks);
     }
 

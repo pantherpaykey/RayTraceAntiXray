@@ -68,6 +68,11 @@ public final class UpdateBukkitRunnable extends BukkitRunnable implements Consum
             return;
         }
 
+        Queue<Result> results = playerData.getResults();
+        if (results.isEmpty()) {
+            return;
+        }
+
         World world = playerData.getLocations()[0].getWorld();
 
         if (!player.getWorld().equals(world)) {
@@ -77,7 +82,6 @@ public final class UpdateBukkitRunnable extends BukkitRunnable implements Consum
         ConcurrentMap<LongWrapper, ChunkBlocks> chunks = playerData.getChunks();
         ServerLevel serverLevel = ((CraftWorld) world).getHandle();
         Environment environment = world.getEnvironment();
-        Queue<Result> results = playerData.getResults();
         Result result;
         List<Packet<?>> packetsToSend = new ArrayList<>();
         List<Runnable> stateUpdates = new ArrayList<>();

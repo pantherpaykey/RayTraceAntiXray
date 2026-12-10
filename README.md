@@ -6,6 +6,8 @@ Paper Anti-Xray engine-mode 1 can't hide ores exposed in caves. This plugin ray-
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
+[Instalacja i konfiguracja po polsku](README_PL.md)
+
 ## Requirements
 
 - Paper (or a Folia-compatible fork)
@@ -47,7 +49,7 @@ Multi-NMS architecture details: [FORK.md](FORK.md).
 
 ### Compatibility tests
 
-The Argania fork uses the 26.1.2 adapter for 26.1.1 and the 26.3 adapter for 26.4. The integration test on each of the five Paper versions checks the initial masked chunk, reveal on gaining line of sight, rehide after cover, and the original ore in the world. The retained 1.21.11 adapter has a startup check. The 26.x visibility matrix targets Paper.
+The plugin uses the 26.1.2 adapter for 26.1.1 and the 26.3 adapter for 26.4. The integration test on each of the five Paper versions checks the initial masked chunk, reveal on gaining line of sight, rehide after cover, and the original ore in the world. The retained 1.21.11 adapter has a startup check. The 26.x visibility matrix targets Paper.
 
 ## Documentation
 

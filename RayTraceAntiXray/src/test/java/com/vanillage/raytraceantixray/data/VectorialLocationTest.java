@@ -2,13 +2,32 @@ package com.vanillage.raytraceantixray.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.mockito.Mockito.mock;
 
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.Test;
 
 class VectorialLocationTest {
+
+    @Test
+    void movementPreservesSnapshotsAndAccountsForPoseAndRotation() {
+        World world = mock(World.class);
+        Location feet = new Location(world, 1, 2, 3, 35, -10);
+        VectorialLocation eye = new VectorialLocation(feet.clone().add(0, 1.5, 0));
+        assertSame(eye, eye.atEye(feet, 1.5));
+        feet.add(1, 0, 0);
+        VectorialLocation moved = eye.atEye(feet, 1.5);
+        assertEquals(eye.getDirection(), moved.getDirection());
+        assertNotSame(eye.getDirection(), moved.getDirection());
+        assertEquals(new Vector(1, 3.5, 3), eye.getVector());
+        assertEquals(new Vector(2, 3.25, 3), moved.atEye(feet, 1.25).getVector());
+        feet.setYaw(75);
+        assertEquals(feet.getDirection(), moved.atEye(feet, 1.5).getDirection());
+    }
 
     @Test
     void comparesWorldReferentsPositionAndDirectionByValue() {

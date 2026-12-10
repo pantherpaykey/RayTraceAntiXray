@@ -11,7 +11,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.util.Vector;
 
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
@@ -100,11 +99,12 @@ public final class PlayerListener implements Listener {
 
         Location to = event.getTo();
 
-        if (to.getWorld().equals(playerData.getLocations()[0].getWorld())) {
-            VectorialLocation location = new VectorialLocation(to);
-            Vector vector = location.getVector();
-            vector.setY(vector.getY() + player.getEyeHeight());
-            playerData.setLocations(RayTraceAntiXray.getLocations(player, location));
+        VectorialLocation[] previous = playerData.getLocations();
+        if (to.getWorld().equals(previous[0].getWorld())) {
+            VectorialLocation eye = previous[0].atEye(to, player.getEyeHeight());
+            if (eye != previous[0] || previous.length > 1) {
+                playerData.setLocations(RayTraceAntiXray.getLocations(player, eye));
+            }
         }
     }
 }

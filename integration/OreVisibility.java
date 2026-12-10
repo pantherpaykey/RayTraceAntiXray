@@ -60,8 +60,8 @@ public final class OreVisibility extends JavaPlugin implements Listener {
                     var pos = change.getBlockPosition();
                     if(pos.getX()==10 && pos.getY()==32 && pos.getZ()==8) {
                         var type=change.getBlockState().getType();
-                        if(phase==1 && type==StateTypes.DIAMOND_ORE)visible.set(true);
-                        if(phase==2 && type==StateTypes.STONE)hiddenAgain.set(true);
+                        if((phase==1 || phase==3) && type==StateTypes.DIAMOND_ORE)visible.set(true);
+                        if((phase==2 || phase==4) && type==StateTypes.STONE)hiddenAgain.set(true);
                     }
                 }
             }
@@ -74,15 +74,31 @@ public final class OreVisibility extends JavaPlugin implements Listener {
     private Location view(int x){ return new Location(world,x+.5,31,8.5,-90,0); }
     @EventHandler public void join(PlayerJoinEvent e){ e.getPlayer().teleport(view(4)); }
 
+    private void wall(Material material) {
+        for (int y=31; y<=36; y++) {
+            for (int z=1; z<16; z++) world.getBlockAt(7,y,z).setType(material, false);
+        }
+    }
+
     private void tick(){
         Player player=Bukkit.getPlayerExact("OreObserver");
         if(player!=null){
             if(phase==0 && masked.get()){phase=1;player.teleport(view(8));}
             else if(phase==1 && visible.get()){phase=2;player.teleport(view(4));}
             else if(phase==2 && hiddenAgain.get()){
+                visible.set(false);
+                phase=3;
+                wall(Material.AIR);
+            } else if(phase==3 && visible.get()){
+                hiddenAgain.set(false);
+                phase=4;
+                wall(Material.STONE);
+            } else if(phase==4 && hiddenAgain.get()){
                 if(world.getBlockAt(10,32,8).getType()!=Material.DIAMOND_ORE)throw new IllegalStateException("World ore changed");
-                getLogger().info("PASS: masked chunk, reveal and rehide block updates, original ore intact");
-                phase=3;Bukkit.shutdown();return;
+                phase=5;
+                getLogger().info("PASS: initial mask, reveal and rehide after movement and wall edits, original ore intact");
+                Bukkit.shutdown();
+                return;
             }
         }
         if((System.nanoTime()-started)>90_000_000_000L){

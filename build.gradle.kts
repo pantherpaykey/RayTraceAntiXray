@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.vanillage.raytraceantixray"
-version = "1.18.1-argania.2"
+version = "1.18.2"
 description = "Paper plugin for server-side async multithreaded ray tracing to hide ores that are exposed to air using Paper Anti-Xray engine-mode 1."
 
 // PacketEvents is a hard runtime dependency (plugin.yml `depend`). Test servers must install it or Paper

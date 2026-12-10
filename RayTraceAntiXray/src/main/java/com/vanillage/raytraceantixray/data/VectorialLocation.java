@@ -12,21 +12,40 @@ public final class VectorialLocation {
     private final Reference<World> world;
     private final Vector vector;
     private final Vector direction;
+    private final float yaw;
+    private final float pitch;
 
     public VectorialLocation(World world, Vector vector, Vector direction) {
-        this.world = new WeakReference<>(world);
+        this(new WeakReference<>(world), vector, direction, Float.NaN, Float.NaN);
+    }
+
+    private VectorialLocation(Reference<World> world, Vector vector, Vector direction, float yaw, float pitch) {
+        this.world = world;
+        this.yaw = yaw;
+        this.pitch = pitch;
         this.vector = vector;
         this.direction = direction;
     }
 
     public VectorialLocation(VectorialLocation location) {
-        world = location.world;
-        vector = location.getVector().clone();
-        direction = location.getDirection().clone();
+        this(location.world, location.vector.clone(), location.direction.clone(), Float.NaN, Float.NaN);
     }
 
     public VectorialLocation(Location location) {
-        this(location.getWorld(), location.toVector(), location.getDirection());
+        this(new WeakReference<>(location.getWorld()), location.toVector(), location.getDirection(), location.getYaw(), location.getPitch());
+    }
+
+    /** Updates the first-person eye snapshot without recomputing direction during translation. */
+    public VectorialLocation atEye(Location feet, double eyeHeight) {
+        double y = feet.getY() + eyeHeight;
+        boolean sameWorld = feet.getWorld() == getWorld();
+        boolean sameAngles = feet.getYaw() == yaw && feet.getPitch() == pitch;
+        if (sameWorld && sameAngles && feet.getX() == vector.getX() && y == vector.getY() && feet.getZ() == vector.getZ()) {
+            return this;
+        }
+        Vector position = new Vector(feet.getX(), y, feet.getZ());
+        return new VectorialLocation(sameWorld ? world : new WeakReference<>(feet.getWorld()), position,
+            sameAngles ? direction.clone() : feet.getDirection(), feet.getYaw(), feet.getPitch());
     }
 
     public World getWorld() {

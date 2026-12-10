@@ -1,6 +1,9 @@
 package com.vanillage.raytraceantixray.tasks;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.RejectedExecutionException;
+import com.vanillage.raytraceantixray.data.PlayerData;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 
@@ -22,7 +25,19 @@ public final class RayTraceTimerTask implements Consumer<ScheduledTask> {
         long start = timingsEnabled ? System.currentTimeMillis() : 0L;
 
         try {
-            plugin.getExecutorService().invokeAll(plugin.getPlayerData().values());
+            List<PlayerData> pending = null;
+            for (PlayerData data : plugin.getPlayerData().values()) {
+                if (data.getCallable() instanceof RayTraceCallable trace && !trace.needsTrace()) {
+                    continue;
+                }
+                if (pending == null) {
+                    pending = new ArrayList<>();
+                }
+                pending.add(data);
+            }
+            if (pending != null) {
+                plugin.getExecutorService().invokeAll(pending);
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (RejectedExecutionException e) {

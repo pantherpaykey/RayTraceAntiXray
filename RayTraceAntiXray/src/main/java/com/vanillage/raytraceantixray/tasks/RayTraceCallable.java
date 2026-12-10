@@ -47,8 +47,8 @@ public final class RayTraceCallable implements Callable<Void> {
     private final double rayTraceDistance;
     private final double rayTraceDistanceSquared;
     private final double rehideDistanceSquared;
-    private long tracedChunksRevision;
-    private long tracedOcclusionRevision;
+    private volatile long tracedChunksRevision;
+    private volatile long tracedOcclusionRevision;
 
     public RayTraceCallable(RayTraceAntiXray plugin, PlayerData playerData) {
         this.plugin = plugin;
@@ -294,6 +294,13 @@ public final class RayTraceCallable implements Callable<Void> {
         rayTraceDistanceSquared = rayTraceDistance * rayTraceDistance;
         double rehideDistance = chunkPacketBlockControllerAntiXray.rehideDistance;
         rehideDistanceSquared = rehideDistance * rehideDistance;
+    }
+
+    boolean needsTrace() {
+        return controller != null && !chunks.isEmpty()
+            && (playerData.isLocationsDirty(playerData.getLocations())
+                || tracedChunksRevision != playerData.getChunksRevision()
+                || tracedOcclusionRevision != controller.getOcclusionRevision());
     }
 
     @Override
