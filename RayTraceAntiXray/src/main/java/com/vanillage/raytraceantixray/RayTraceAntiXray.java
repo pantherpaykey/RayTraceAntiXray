@@ -44,6 +44,7 @@ import io.papermc.paper.antixray.ChunkPacketBlockController;
 import io.papermc.paper.configuration.WorldConfiguration.Anticheat.AntiXray;
 import io.papermc.paper.configuration.type.EngineMode;
 import net.minecraft.server.level.ServerLevel;
+import com.vanillage.raytraceantixray.nms.NmsBridge;
 import com.vanillage.raytraceantixray.nms.NmsCompat;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
@@ -66,6 +67,8 @@ public final class RayTraceAntiXray extends JavaPlugin implements RayTraceAntiXr
 
     @Override
     public void onEnable() {
+        // Resolve the version binding before registering listeners or reporting a successful start.
+        NmsBridge.get();
         if (!new File(getDataFolder(), "README.txt").exists()) {
             saveResource("README.txt", false);
         }

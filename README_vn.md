@@ -2,7 +2,7 @@
 
 Paper Anti-Xray engine-mode 1 không ẩn được quặng lộ trong hang động. Plugin này ray-trace từ mắt từng người chơi và chỉ ẩn những block thực sự bị phơi.
 
-**Paper 26.3 · 26.2 · 26.1.2 · Folia** — một JAR duy nhất.
+**Paper 26.1.1 · 26.1.2 · 26.2 · 26.3 · 26.4** — một JAR duy nhất.
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
@@ -10,13 +10,13 @@ Paper Anti-Xray engine-mode 1 không ẩn được quặng lộ trong hang độ
 
 - Paper (hoặc fork tương thích Folia)
 - Paper Anti-Xray bật `engine-mode: 1` — [docs](https://docs.papermc.io/paper/anti-xray/)
-- [PacketEvents](https://modrinth.com/plugin/packetevents) (`depend` — thiếu là plugin không load)
+- [PacketEvents 2.15.0](https://modrinth.com/plugin/packetevents) (`depend` — thiếu là plugin không load)
 
 ## Cài đặt
 
-1. Tải JAR từ [Modrinth](https://modrinth.com/plugin/forkedraytraceantixray)
+1. Tải JAR từ [GitHub Releases](https://github.com/pantherpaykey/RayTraceAntiXray/releases)
 2. Bỏ vào `plugins/`
-3. Bật `engine-mode: 1` trong `config/paper-world-defaults.yml`
+3. Bật `anticheat.anti-xray.enabled: true` và `engine-mode: 1` trong `config/paper-world-defaults.yml`
 4. Restart server
 
 > Không dùng `/reload` hay hot-swap JAR. Thay JAR hoặc đổi Paper Anti-Xray phải restart đầy đủ.
@@ -40,7 +40,7 @@ Cần `raytraceantixray.command.raytraceantixray`; mỗi lệnh con có permissi
 ```bash
 ./gradlew build     # -> build/libs/RayTraceAntiXray-<version>.jar
 ./gradlew test      # unit tests
-./gradlew run26_3   # test server (cũng có run1_21_11 / run26_1_2 / run26_2)
+./gradlew run26_4   # test server (cũng có run1_21_11 / run26_1_1 / run26_1_2 / run26_2 / run26_3)
 ```
 
 Chi tiết kiến trúc multi-NMS: [FORK.md](FORK.md).

@@ -11,6 +11,7 @@ on:
       - "paper_26_1_2/**"
       - "paper_26_2/**"
       - "paper_26_3/**"
+      - "integration/**"
       - "buildSrc/**"
       - "build.gradle.kts"
       - "settings.gradle.kts"
@@ -25,6 +26,7 @@ on:
       - "paper_26_1_2/**"
       - "paper_26_2/**"
       - "paper_26_3/**"
+      - "integration/**"
       - "buildSrc/**"
       - "build.gradle.kts"
       - "settings.gradle.kts"
@@ -108,11 +110,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ["1.21.11", "26.1.2", "26.2", "26.3"]
+        mc: ["1.21.11", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"]
         include:
           - mc: "1.21.11"
             task: run1_21_11
             run_dir: run1_21_11
+          - mc: "26.1.1"
+            task: run26_1_1
+            run_dir: run26_1_1
+          - mc: "26.4"
+            task: run26_4
+            run_dir: run26_4
           - mc: "26.1.2"
             task: run26_1_2
             run_dir: run26_1_2
@@ -137,8 +145,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Check ore visibility on Paper ${{ matrix.mc }}
+        if: matrix.mc != '1.21.11'
+        env:
+          RUN_DIR: ${{ matrix.run_dir }}
+          RUN_TASK: ${{ matrix.task }}
+        run: bash integration/visibility.sh
+
       - name: Smoke boot Paper ${{ matrix.mc }}
+        if: matrix.mc == '1.21.11'
         run: |
+          mkdir -p "${{ matrix.run_dir }}"
           ./gradlew shadowJar --no-daemon --stacktrace
           # Without an accepted EULA Paper refuses to boot and no plugin code runs at all,
           # which would make the enable assertion below meaningless.

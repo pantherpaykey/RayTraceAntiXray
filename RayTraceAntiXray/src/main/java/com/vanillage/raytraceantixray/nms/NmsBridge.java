@@ -71,7 +71,13 @@ public interface NmsBridge {
 
         static {
             final String minecraftVersion = detectedMinecraftVersion();
-            final String underscored = minecraftVersion.replace('.', '_');
+            // These Paper releases share the packet/controller ABI of the named adapter.
+            // Keep the mapping exact: a future release must pass the integration tests first.
+            final String underscored = switch (minecraftVersion) {
+                case "26.1.1" -> "26_1_2";
+                case "26.4" -> "26_3";
+                default -> minecraftVersion.replace('.', '_');
+            };
             final String className = "com.vanillage.raytraceantixray.nms.paper_"
                 + underscored + ".NmsCompat" + underscored;
             try {

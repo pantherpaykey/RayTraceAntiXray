@@ -1,4 +1,7 @@
 # Gradle
+__pycache__/
+run26_1_1/
+run26_4/
 .gradle/
 build/
 bin/

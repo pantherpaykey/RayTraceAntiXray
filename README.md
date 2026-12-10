@@ -2,7 +2,7 @@
 
 Paper Anti-Xray engine-mode 1 can't hide ores exposed in caves. This plugin ray-traces from each player's eyes and only hides blocks that are genuinely in the open.
 
-**Paper 26.3 · 26.2 · 26.1.2 · Folia** — one universal JAR.
+**Paper 26.1.1 · 26.1.2 · 26.2 · 26.3 · 26.4** — one universal JAR.
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
@@ -10,13 +10,13 @@ Paper Anti-Xray engine-mode 1 can't hide ores exposed in caves. This plugin ray-
 
 - Paper (or a Folia-compatible fork)
 - Paper Anti-Xray with `engine-mode: 1` — [docs](https://docs.papermc.io/paper/anti-xray/)
-- [PacketEvents](https://modrinth.com/plugin/packetevents) (`depend` — the plugin won't load without it)
+- [PacketEvents 2.15.0](https://modrinth.com/plugin/packetevents) (`depend` — the plugin won't load without it)
 
 ## Install
 
-1. Download the JAR from [Modrinth](https://modrinth.com/plugin/forkedraytraceantixray)
+1. Download the JAR from [GitHub Releases](https://github.com/pantherpaykey/RayTraceAntiXray/releases)
 2. Drop it into `plugins/`
-3. Set `engine-mode: 1` in `config/paper-world-defaults.yml`
+3. Set `anticheat.anti-xray.enabled: true` and `engine-mode: 1` in `config/paper-world-defaults.yml`
 4. Restart the server
 
 > Don't use `/reload` or hot-swap the JAR. Replacing the JAR or changing Paper Anti-Xray requires a full restart.
@@ -40,10 +40,14 @@ Requires `raytraceantixray.command.raytraceantixray`; each subcommand has its ow
 ```bash
 ./gradlew build     # -> build/libs/RayTraceAntiXray-<version>.jar
 ./gradlew test      # unit tests
-./gradlew run26_3   # test server (also run1_21_11 / run26_1_2 / run26_2)
+./gradlew run26_4   # test server (also run1_21_11 / run26_1_1 / run26_1_2 / run26_2 / run26_3)
 ```
 
 Multi-NMS architecture details: [FORK.md](FORK.md).
+
+### Compatibility tests
+
+The Argania fork uses the 26.1.2 adapter for 26.1.1 and the 26.3 adapter for 26.4. The integration test on each of the five Paper versions checks the initial masked chunk, reveal on gaining line of sight, rehide after cover, and the original ore in the world. The retained 1.21.11 adapter has a startup check. The 26.x visibility matrix targets Paper.
 
 ## Documentation
 

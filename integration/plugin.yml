@@ -1,0 +1,5 @@
+name: RayTraceIntegration
+main: integration.OreVisibility
+version: '1'
+api-version: '1.21'
+depend: [packetevents, RayTraceAntiXray]
