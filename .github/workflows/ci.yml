@@ -110,7 +110,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ["1.21.11", "26.1.1", "26.1.2", "26.2", "26.3", "26.4"]
+        mc: ["1.21.11", "26.1.1", "26.1.2", "26.2", "26.3", "26.4", "26.4.1"]
         include:
           - mc: "1.21.11"
             task: run1_21_11
@@ -121,6 +121,9 @@ jobs:
           - mc: "26.4"
             task: run26_4
             run_dir: run26_4
+          - mc: "26.4.1"
+            task: run26_4_1
+            run_dir: run26_4_1
           - mc: "26.1.2"
             task: run26_1_2
             run_dir: run26_1_2

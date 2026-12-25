@@ -1,17 +1,17 @@
-# RayTraceAntiXray 1.18.2
+# RayTraceAntiXray 1.18.3
 
 RayTraceAntiXray współpracuje z mechanizmem Anti-Xray w Paper. Paper maskuje zakopane rudy, a plugin dodatkowo śledzi widoczność wybranych bloków odsłoniętych od strony jaskini.
 
 ## Wymagania
 
-- Serwer Minecraft Java Edition z **Paper**. Wydanie sprawdzono na 26.1.1, 26.1.2, 26.2, 26.3 i 26.4 z Javą 25.
-- **PacketEvents 2.15.0**, wariant **Spigot/Bukkit**. Pobierz plik `packetevents-spigot-2.15.0.jar` ze [strony wydania PacketEvents](https://modrinth.com/plugin/packetevents/version/p66aDgeL).
+- Serwer Minecraft Java Edition z **Paper**. Wydanie sprawdzono na 26.1.1, 26.1.2, 26.2, 26.3, 26.4 i 26.4.1 z Javą 25.
+- **PacketEvents 2.15.1**, wariant **Spigot/Bukkit**. Pobierz plik `packetevents-spigot-2.15.1.jar` ze [strony wydania PacketEvents](https://modrinth.com/plugin/packetevents/version/qayhOCO2).
 - Dostęp do katalogu i konsoli serwera Paper. W sieci z Velocity instalację wykonaj na backendzie obsługującym świat.
 
 ## Instalacja i aktualizacja
 
 1. Zatrzymaj serwer Paper i rozpakuj pobrany ZIP na komputerze.
-2. Skopiuj `RayTraceAntiXray-1.18.2.jar` oraz JAR PacketEvents do katalogu `plugins/`. Przy aktualizacji przenieś poprzedni JAR danej wtyczki poza `plugins/`, aby serwer ładował jedną wersję każdej wtyczki. Zachowaj katalog `plugins/RayTraceAntiXray/` z dotychczasową konfiguracją.
+2. Skopiuj `RayTraceAntiXray-1.18.3.jar` oraz JAR PacketEvents do katalogu `plugins/`. Przy aktualizacji przenieś poprzedni JAR danej wtyczki poza `plugins/`, aby serwer ładował jedną wersję każdej wtyczki. Zachowaj katalog `plugins/RayTraceAntiXray/` z dotychczasową konfiguracją.
 3. W `config/paper-world-defaults.yml` odszukaj istniejącą sekcję `anticheat.anti-xray`. Ustaw poniższe wartości wewnątrz niej. Zachowaj pozostałe klucze pliku i dotychczasową listę `hidden-blocks`.
 
    ```yaml
@@ -23,7 +23,7 @@ RayTraceAntiXray współpracuje z mechanizmem Anti-Xray w Paper. Paper maskuje z
 
 4. Sprawdź `max-block-height` w tej samej sekcji. Dla ochrony zwykłego świata aż do Y=319 ustaw `max-block-height: 320`. Konfiguracja konkretnego wymiaru w `paper-world.yml` może nadpisywać ustawienia wspólne.
 5. Uruchom serwer. Przy pierwszej instalacji plugin utworzy `plugins/RayTraceAntiXray/config.yml`.
-6. W konsoli wpisz `version RayTraceAntiXray`, a następnie `raytraceantixray reminder`. Pierwsza komenda powinna pokazać wersję **1.18.2**, a druga zgłasza niezgodne ustawienia Paper dla światów z włączonym ray tracingiem.
+6. W konsoli wpisz `version RayTraceAntiXray`, a następnie `raytraceantixray reminder`. Pierwsza komenda powinna pokazać wersję **1.18.3**, a druga zgłasza niezgodne ustawienia Paper dla światów z włączonym ray tracingiem.
 
 ## Ponowne ukrywanie rud
 

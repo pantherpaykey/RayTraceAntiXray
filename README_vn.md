@@ -2,7 +2,7 @@
 
 Paper Anti-Xray engine-mode 1 không ẩn được quặng lộ trong hang động. Plugin này ray-trace từ mắt từng người chơi và chỉ ẩn những block thực sự bị phơi.
 
-**Paper 26.1.1 · 26.1.2 · 26.2 · 26.3 · 26.4** — một JAR duy nhất.
+**Paper 26.1.1 · 26.1.2 · 26.2 · 26.3 · 26.4 · 26.4.1** — một JAR duy nhất.
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
@@ -10,7 +10,7 @@ Paper Anti-Xray engine-mode 1 không ẩn được quặng lộ trong hang độ
 
 - Paper (hoặc fork tương thích Folia)
 - Paper Anti-Xray bật `engine-mode: 1` — [docs](https://docs.papermc.io/paper/anti-xray/)
-- [PacketEvents 2.15.0](https://modrinth.com/plugin/packetevents) (`depend` — thiếu là plugin không load)
+- [PacketEvents 2.15.1](https://modrinth.com/plugin/packetevents) (`depend` — thiếu là plugin không load)
 
 ## Cài đặt
 

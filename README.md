@@ -2,7 +2,7 @@
 
 Paper Anti-Xray engine-mode 1 can't hide ores exposed in caves. This plugin ray-traces from each player's eyes and only hides blocks that are genuinely in the open.
 
-**Paper 26.1.1 · 26.1.2 · 26.2 · 26.3 · 26.4** — one universal JAR.
+**Paper 26.1.1 · 26.1.2 · 26.2 · 26.3 · 26.4 · 26.4.1** — one universal JAR.
 
 [🇺🇸 English](README.md) · [🇻🇳 Tiếng Việt](README_vn.md)
 
@@ -12,7 +12,7 @@ Paper Anti-Xray engine-mode 1 can't hide ores exposed in caves. This plugin ray-
 
 - Paper (or a Folia-compatible fork)
 - Paper Anti-Xray with `engine-mode: 1` — [docs](https://docs.papermc.io/paper/anti-xray/)
-- [PacketEvents 2.15.0](https://modrinth.com/plugin/packetevents) (`depend` — the plugin won't load without it)
+- [PacketEvents 2.15.1](https://modrinth.com/plugin/packetevents) (`depend` — the plugin won't load without it)
 
 ## Install
 
@@ -42,14 +42,14 @@ Requires `raytraceantixray.command.raytraceantixray`; each subcommand has its ow
 ```bash
 ./gradlew build     # -> build/libs/RayTraceAntiXray-<version>.jar
 ./gradlew test      # unit tests
-./gradlew run26_4   # test server (also run1_21_11 / run26_1_1 / run26_1_2 / run26_2 / run26_3)
+./gradlew run26_4   # test server (also run1_21_11 / run26_1_1 / run26_1_2 / run26_2 / run26_3 / run26_4_1)
 ```
 
 Multi-NMS architecture details: [FORK.md](FORK.md).
 
 ### Compatibility tests
 
-The plugin uses the 26.1.2 adapter for 26.1.1 and the 26.3 adapter for 26.4. The integration test on each of the five Paper versions checks the initial masked chunk, reveal on gaining line of sight, rehide after cover, and the original ore in the world. The retained 1.21.11 adapter has a startup check. The 26.x visibility matrix targets Paper.
+The plugin uses the 26.1.2 adapter for 26.1.1 and the 26.3 adapter for 26.4 and 26.4.1. The integration test on each of the six Paper versions checks the initial masked chunk, reveal on gaining line of sight, rehide after cover, and the original ore in the world. The retained 1.21.11 adapter has a startup check. The 26.x visibility matrix targets Paper.
 
 ## Documentation
 

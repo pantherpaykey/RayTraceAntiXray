@@ -75,7 +75,7 @@ public interface NmsBridge {
             // Keep the mapping exact: a future release must pass the integration tests first.
             final String underscored = switch (minecraftVersion) {
                 case "26.1.1" -> "26_1_2";
-                case "26.4" -> "26_3";
+                case "26.4", "26.4.1" -> "26_3";
                 default -> minecraftVersion.replace('.', '_');
             };
             final String className = "com.vanillage.raytraceantixray.nms.paper_"
